@@ -23,7 +23,7 @@ def voice_path(voice: dict) -> Path:
     return directory / f"{voice['locale']}-{voice['speaker']}-{voice['quality']}.onnx"
 
 
-def warn_unset_sha256(id: str, model_name: str, actual_sha256: str):
+def warn_unset_sha256(id: str, model_name: str, actual_sha256: str) -> None:
     t = "config" if model_name.endswith("json") else "model"
     print(f"WARNING: {t}_sha256 not set for {id}, it must be set to {actual_sha256.lower()}")
 

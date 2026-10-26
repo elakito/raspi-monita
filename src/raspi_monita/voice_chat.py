@@ -16,6 +16,7 @@ import httpx
 import yaml
 from google import genai
 from google.genai import errors, types
+from google.genai.chats import Chat
 from piper import PiperVoice, SynthesisConfig
 
 # --- Constants ---
@@ -62,12 +63,13 @@ chat_schema = types.Schema(
 )
 
 class RealTimeVoiceManager:
-    def __init__(self, model_dir, voice_registry):
+    def __init__(self, model_dir: Path, voice_registry: dict[str, str]) -> None:
         self.model_dir = model_dir
         self.loaded_voices = {}
         
         self.voice_registry = voice_registry
-    def _get_voice(self, lang_code):
+
+    def _get_voice(self, lang_code: str) -> PiperVoice:
         if lang_code not in self.voice_registry:
             raise ValueError(f"Language '{lang_code}' is not supported.")
             
@@ -81,7 +83,7 @@ class RealTimeVoiceManager:
             
         return self.loaded_voices[lang_code]
 
-    def speak_live(self, text, lang_code, speed):
+    def speak_live(self, text: str, lang_code: str, speed: float) -> None :
         """Synthesizes text and pipes raw audio bytes directly into aplay."""
         try:
             voice = self._get_voice(lang_code)
@@ -140,8 +142,9 @@ class UserAction(Enum):
     TERMINATE = 8
 
 
-def raw_print(*args, **kwargs) -> None:
+def raw_print(*args: object, **kwargs: object) -> None:
     # Join arguments into a string and replace \n with \r\n
+#    print(f"#### type(*args) = {type(*args)}, type(**kwargs)={type(**kwargs)}")
     output = " ".join(map(str, args)).replace("\n", "\r\n")
     print(output, end="\r\n", **kwargs)
 
@@ -153,7 +156,7 @@ def is_key_waiting() -> bool:
     return len(ready_to_read) > 0
 
 
-def update_config(key, value, default_value, conf):
+def update_config(key: str, value: str, default_value: str, conf: dict[str, Any]) -> None:
     """Updates the configuration parameter if missing or be overriden."""
     if key not in conf:
         conf[key] = default_value
@@ -161,7 +164,7 @@ def update_config(key, value, default_value, conf):
         conf[key] = value
 
 
-def read_config(config_dir, args) -> dict[str, Any]:
+def read_config(config_dir: Path, args: argparse.Namespace) -> dict[str, Any]:
     """Read the configuration parameters from the file and updates the parameters if missing or being overriden."""
     config_path = config_dir / f"{args.config}.yaml"
     with config_path.open(encoding="utf-8") as f:
@@ -174,25 +177,25 @@ def read_config(config_dir, args) -> dict[str, Any]:
     return conf
 
 
-def load_history(name) -> tuple[list[types.Content], str, str]:
+def load_history(name: str) -> tuple[list[types.Content], str, str]:
     """Loads saved history logs and transforms them into SDK Content structural objects."""
     history_file = f"{HISTORY_FILE_PREFIX}_{name}.jsons"
     if not os.path.exists(history_file):
-        return [], None, None
+        return [], "", ""
     try:
         with open(history_file, "r", encoding="utf-8") as f:
             # Extract the raw text block from the model's response
             raw_history = [json.loads(entry)
                            for entry in f.read().split(JSON_RS)
                            if entry.strip()]
-            return [types.Content(role=entry["role"], parts=[{"text": entry["text"]}]) for entry in raw_history], *((raw_history[-1]["text"], raw_history[-1]["language"]) if raw_history else (None, None))
+            return [types.Content(role=entry["role"], parts=[{"text": entry["text"]}]) for entry in raw_history], *((raw_history[-1]["text"], raw_history[-1]["language"]) if raw_history else ("", ""))
 
     except Exception:  # noqa: BLE001
         raw_print("[⚠️] Error reading history file. Starting fresh.", file=sys.stderr)
-        return [], None, None
+        return [], "", ""
 
 
-def append_history(name, chat_session, language_user, language_model) -> None:
+def append_history(name: str, chat_session: Chat, language_user: str, language_model: str) -> None:
     """Extracts the most recent history log entries from the active chat state and appends them to local JSON-Sequence storage."""
 
     history_file = f"{HISTORY_FILE_PREFIX}_{name}.jsons"
@@ -219,7 +222,7 @@ def append_history(name, chat_session, language_user, language_model) -> None:
             f.write("\n")
 
 
-def speak_text_via_espeak(text, lang, speed, pitch, gap):
+def speak_text_via_espeak(text: str, lang: str, speed: int, pitch: int, gap: int) -> None:
     """Speaks a text using espeak-ng."""
     try:
         # shell=True allows espeak-ng to play audio directly to your output device
@@ -228,12 +231,12 @@ def speak_text_via_espeak(text, lang, speed, pitch, gap):
         raw_print(f"Error executing espeak-ng: {e}", file=sys.stderr)
 
 
-def speak_text_via_piper(text, lang, speed):
+def speak_text_via_piper(text: str, lang: str, speed: float) -> None:
     """Speaks a text using piper."""
     voice_manager.speak_live(text,lang_code=lang, speed=speed)
 
 
-def append_recording(proc, frames, terminating=False) -> None:
+def append_recording(proc: subprocess.Popen[bytes], frames: list[bytes], terminating: bool = False) -> None:
     while True:
         ready_to_read, _, _ = select.select([proc.stdout], [], [], 0.0)
         if ready_to_read:
@@ -256,7 +259,7 @@ def append_recording(proc, frames, terminating=False) -> None:
             frames.append(leftovers)
 
 
-def record_audio(is_first_time) -> tuple[UserAction, list]:
+def record_audio(is_first_time: bool) -> tuple[UserAction, list[bytes] | None]:
     """Records sound via native ALSA utilities, controlled entirely via the Enter key."""
     raw_print("\nPress [SPACE] to start/stop recording, [c] to cancel recording,[r] to replay, [<] to speak slower, [>] faster, [=] normal, [q] to quit")
 
@@ -346,7 +349,7 @@ def record_audio(is_first_time) -> tuple[UserAction, list]:
         time.sleep(0.5)
     return (user_action, audio_frames)
 
-def main(args):
+def main(args: argparse.Namespace) -> None:
     global client, voice_manager
     print("=== Voice Chat Assistant Initialized ===")
 

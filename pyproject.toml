@@ -22,6 +22,7 @@ dev = [
 
 [tool.ruff]
 line-length = 88
+lint.select = ["ANN"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

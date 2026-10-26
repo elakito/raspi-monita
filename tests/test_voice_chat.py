@@ -1,7 +1,7 @@
 from raspi_monita.voice_chat import update_config
 
 
-def test_update_config():
+def test_update_config() -> None:
     conf = {"a": "1",
             "b": "2",
             "e": {"x": "10", "y": "20"}}
