@@ -1,5 +1,5 @@
 [repository]
-base_url = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
+base_url = "https://huggingface.co/rhasspy/piper-voices/resolve"
 
 [[voices]]
 id = "de_DE-thorsten-medium"
@@ -9,6 +9,7 @@ speaker = "thorsten"
 quality = "medium"
 model_sha256 = "7e64762d8e5118bb578f2eea6207e1a35a8e0c30595010b666f983fc87bb7819"
 config_sha256 = "974adee790533adb273a1ac88f49027d2a1b8f0f2cf4905954a4791e79264e85"
+revision = "v1.0.0"
 
 [[voices]]
 id = "en_GB-alba-medium"
@@ -18,6 +19,7 @@ speaker = "alba"
 quality = "medium"
 model_sha256 = "401369c4a81d09fdd86c32c5c864440811dbdcc66466cde2d64f7133a66ad03b"
 config_sha256 = "aa965a2f02ecced632c2694e1fc72bbff6d65f265fab567ca945918c73dd89f4"
+revision = "v1.0.0"
 
 [[voices]]
 id = "en_US-amy-medium"
@@ -27,6 +29,7 @@ speaker = "amy"
 quality = "medium"
 model_sha256 = "b3a6e47b57b8c7fbe6a0ce2518161a50f59a9cdd8a50835c02cb02bdd6206c18"
 config_sha256 = "95a23eb4d42909d38df73bb9ac7f45f597dbfcde2d1bf9526fdeaf5466977d77"
+revision = "v1.0.0"
 
 [[voices]]
 id = "es_ES-sharvard-medium"
@@ -36,6 +39,7 @@ speaker = "sharvard"
 quality = "medium"
 model_sha256 = "40febfb1679c69a4505ff311dc136e121e3419a13a290ef264fdf43ddedd0fb1"
 config_sha256 = "7438c9b699c72b0c3388dae1b68d3f364dc66a2150fe554a1c11f03372957b2c"
+revision = "v1.0.0"
 
 [[voices]]
 id = "fr_FR-siwis-medium"
@@ -45,6 +49,7 @@ speaker = "siwis"
 quality = "medium"
 model_sha256 = "641d1ab097da2b81128c076810edb052b385decc8be3381814802a64a73baf99"
 config_sha256 = "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959"
+revision = "v1.0.0"
 
 [[voices]]
 id = "it_IT-paola-medium"
@@ -54,15 +59,17 @@ speaker = "paola"
 quality = "medium"
 model_sha256 = "6fc918b5a0ea6137382833dddfa567bffbe6a5060c02043c87192ee59c04210c"
 config_sha256 = "aea19c0a7fce29fbc359b93f10e7902854401e4c95ae2ea328ae516b15d296cf"
+revision = "v1.0.0"
 
 [[voices]]
-id = "ja_JA-hi_fi_captain-medium"
+id = "ja_JP-hi_fi_captain-medium"
 language = "ja"
-locale = "ja_JA"
+locale = "ja_JP"
 speaker = "hi_fi_captain"
 quality = "medium"
-model_sha256 = "5eafa1610fc7a0ff2e7fde9cbe0972d876266e23d8db331727eb2466f19460eb"
-config_sha256 = "542eb0b6389cd89ca02ae662700e1dec49ebf1b612821c4ed2e1d1ca4e0d257c"
+model_sha256 = "03353b7ccece261223ad74de482eb7fcc7477214eae481e4202350529082258c"
+config_sha256 = "cbb06b3ddff6230fc6202cfdb8f9b218dd9995a97dcf02283ef3afd246dcc427"
+revision = "4a409e3cbfd0a189930b38f127a38e107677e8ac"
 
 [[voices]]
 id = "pt_PT-tugão-medium"
@@ -72,6 +79,7 @@ speaker = "tugão"
 quality = "medium"
 model_sha256 = "223a7aaca69a155c61897e8ada7c3b13bc306e16c72dbb9c2fed733e2b0927d4"
 config_sha256 = "fe0918dfc0f1a89264a6eea4afe8e95d8e9fed3cc6c81b5c2f87fcb2b50c7320"
+revision = "v1.0.0"
 
 [[voices]]
 id = "zh_CN-huayan-medium"
@@ -81,3 +89,4 @@ speaker = "huayan"
 quality = "medium"
 model_sha256 = "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d"
 config_sha256 = "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b"
+revision = "v1.0.0"

@@ -5,6 +5,8 @@ import tempfile
 import tomllib
 import urllib.request
 from pathlib import Path
+from urllib.parse import quote
+
 
 CHUNK_SIZE = 1024 * 1024  # 1 MiB
 
@@ -14,6 +16,7 @@ def sha256_file(path: str | Path) -> str:
 
 def voice_path(voice: dict) -> Path:
     directory = Path(
+        voice["revision"],
         voice["language"],
         voice["locale"],
         voice["speaker"],
@@ -30,14 +33,15 @@ def warn_unset_sha256(id: str, model_name: str, actual_sha256: str) -> None:
 
 def download_verified(
     id: str,
-    url: str,
+    base_url: str,
+    path: str,
     target_dir: Path,
     expected_sha256: str,
 ) -> None:
 
-    model_name = url.rsplit('/', 1)[-1]
+    model_name = path.rsplit('/', 1)[-1]
     destination = target_dir / model_name
-
+    url = f"{base_url}/{quote(path)}"
     if destination.exists():
         actual_sha256 = sha256_file(destination)
         if not expected_sha256:
@@ -79,20 +83,19 @@ def download_voice(manifest: dict, voice: dict, target_dir: Path) -> None:
     base_url = manifest["repository"]["base_url"].rstrip("/")
     model_path = voice_path(voice)
 
-    model_url = f"{base_url}/{model_path}"
-    config_url = f"{base_url}/{model_path}.json"
-
     id = voice["id"]
     download_verified(
         id,
-        model_url,
+        base_url,
+        f"{model_path}",
         target_dir,
         voice["model_sha256"],
     )
 
     download_verified(
         id,
-        config_url,
+        base_url,
+        f"{model_path}.json",
         target_dir,
         voice["config_sha256"],
     )
