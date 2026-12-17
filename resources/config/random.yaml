@@ -21,5 +21,5 @@ voice_registry:
   de:    de_DE-thorsten-medium.onnx
   en:    en_GB-alba-medium.onnx
   es:    es_ES-sharvard-medium.onnx
-  ja:    ja_JA-hi_fi_captain-medium.onnx
+  ja:    ja_JP-hi_fi_captain-medium.onnx
   zh:    zh_CN-huayan-medium.onnx

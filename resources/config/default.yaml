@@ -22,6 +22,6 @@ voice_registry:
   es:    es_ES-sharvard-medium.onnx
   fr:    fr_FR-siwis-medium.onnx
   it:    it_IT-paola-medium.onnx
-  ja:    ja_JA-hi_fi_captain-medium.onnx
+  ja:    ja_JP-hi_fi_captain-medium.onnx
   pt:    pt_PT-tug\u00e3o-medium.onnx
   zh:    zh_CN-huayan-medium.onnx
